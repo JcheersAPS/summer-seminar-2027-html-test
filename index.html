@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#004370">
+  <title>HTML Test Playground | JcheersAPS</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #242a2e; background: #f3f7f9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: 1.5rem clamp(1rem, 5vw, 4rem); color: white; background: #004370; }
+    header h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+    header p { margin: .35rem 0 0; color: #d7ebff; }
+    main { max-width: 1500px; margin: auto; padding: 1.25rem clamp(1rem, 3vw, 2.5rem) 2rem; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+    button { border: 0; border-radius: 5px; padding: .7rem 1rem; color: white; background: #b11d23; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #891920; }
+    button:focus-visible, textarea:focus-visible { outline: 3px solid #0070af; outline-offset: 3px; }
+    .hint { margin: 0; color: #394f5b; font-size: .9rem; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+    .panel { min-width: 0; }
+    .panel h2 { margin: 0 0 .5rem; color: #004370; font-size: 1.1rem; }
+    textarea, iframe { display: block; width: 100%; min-height: min(72vh, 850px); border: 1px solid #a8bdcc; border-radius: 4px; background: white; }
+    textarea { padding: 1rem; resize: vertical; color: #17212b; font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; }
+    iframe { height: min(72vh, 850px); }
+    footer { margin-top: 1rem; color: #52636c; font-size: .85rem; }
+    @media (max-width: 850px) { .workspace { grid-template-columns: 1fr; } textarea, iframe { min-height: 55vh; } iframe { height: 55vh; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HTML Test Playground</h1>
+    <p>Paste a complete HTML document or page fragment, then run it in the preview.</p>
+  </header>
+  <main>
+    <div class="toolbar">
+      <button id="run" type="button">Run preview</button>
+      <button id="reset" type="button">Restore example</button>
+      <p class="hint" id="status" role="status" aria-live="polite">Ready. Your code stays in this browser.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="editor-title">
+        <h2 id="editor-title">HTML source</h2>
+        <label for="source" class="hint">Paste your HTML, including any &lt;style&gt; and &lt;script&gt; blocks.</label>
+        <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="HTML source editor"></textarea>
+      </section>
+      <section class="panel" aria-labelledby="preview-title">
+        <h2 id="preview-title">Preview</h2>
+        <iframe id="preview" title="HTML preview" sandbox="allow-scripts"></iframe>
+      </section>
+    </div>
+    <footer>The preview runs in a sandboxed frame without access to this page or its storage. External assets and files must be hosted at reachable URLs.</footer>
+  </main>
+  <script>
+    (() => {
+      const example = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My test page</title>
+  <style>
+    body { max-width: 42rem; margin: 3rem auto; padding: 0 1rem; color: #242a2e; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { color: #004370; }
+    a { color: #b11d23; }
+  </style>
+</head>
+<body>
+  <h1>It works!</h1>
+  <p>Replace this example with your own HTML, CSS, and JavaScript.</p>
+  <p><a href="https://pages.github.com/">Learn about GitHub Pages</a></p>
+</body>
+</html>`;
+      const source = document.querySelector("#source");
+      const preview = document.querySelector("#preview");
+      const status = document.querySelector("#status");
+      const render = () => {
+        preview.srcdoc = source.value;
+        status.textContent = "Preview updated.";
+      };
+      document.querySelector("#run").addEventListener("click", render);
+      document.querySelector("#reset").addEventListener("click", () => {
+        source.value = example;
+        render();
+      });
+      source.value = example;
+      render();
+    })();
+  </script>
+</body>
+</html>
